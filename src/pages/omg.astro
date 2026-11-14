@@ -1,0 +1,98 @@
+---
+// Short link for social bios (e.g. Instagram): whitehousegaming.com/omg
+// In-app browsers (Instagram, Facebook) often fail to open play.google.com links,
+// so on Android we hand off to the Play Store app via an intent:// URL.
+import { Image } from 'astro:assets';
+import '../styles/global.css';
+import { site } from '../data/site';
+import omgLogo from '../assets/images/OMGLOGO.webp';
+
+const pkg = site.gameHubPackageId;
+const webUrl = `https://play.google.com/store/apps/details?id=${pkg}`;
+const intentUrl = `intent://details?id=${pkg}#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
+const chromeUrl = `intent://${new URL('/omg/', Astro.site).host}/omg/#Intent;scheme=https;package=com.android.chrome;end`;
+const title = `Get ${site.gameHubName} on Google Play`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={`Download ${site.gameHubName}: 25+ free hypercasual games in one app.`} />
+    <meta name="robots" content="noindex" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content="25+ free hypercasual games in one app." />
+    <meta property="og:image" content={new URL('/og-cover.png', Astro.site)} />
+    <link rel="canonical" href={webUrl} />
+  </head>
+  <body class="flex min-h-svh items-center justify-center px-6 py-12">
+    <main class="flex w-full max-w-sm flex-col items-center gap-6 text-center">
+      <Image src={omgLogo} alt={site.gameHubName} width={112} height={112} class="w-28 rounded-sm border border-line" />
+      <div>
+        <h1 class="font-display text-3xl font-bold leading-tight">{site.gameHubName}</h1>
+        <p class="mt-2 text-ink-dim">25+ free hypercasual games in one app.</p>
+      </div>
+
+      <a
+        id="store-btn"
+        href={webUrl}
+        data-intent={intentUrl}
+        class="font-display w-full rounded-sm bg-accent px-6 py-4 text-sm font-bold uppercase tracking-wide text-accent-ink"
+      >
+        Open in Play Store
+      </a>
+
+      <p id="status" class="text-sm text-ink-faint">Opening Google Play…</p>
+
+      <div id="help" class="hidden w-full rounded-sm border border-line bg-bg-raised p-4 text-left text-sm text-ink-dim">
+        <p class="font-bold text-ink">Play Store didn't open?</p>
+        <p class="mt-2">
+          Tap the <strong class="text-ink">⋯</strong> menu at the top right and choose
+          <strong class="text-ink">Open in external browser</strong>.
+        </p>
+        <a id="chrome-btn" href={chromeUrl} class="mt-3 inline-block text-accent underline">Or open this page in Chrome</a>
+      </div>
+
+      <p id="ios-note" class="hidden text-sm text-ink-dim">
+        {site.gameHubName} is currently available on Android only.
+      </p>
+    </main>
+
+    <script is:inline define:vars={{ webUrl, intentUrl }}>
+      (function () {
+        var ua = navigator.userAgent || '';
+        var isAndroid = /Android/i.test(ua);
+        var isIOS = /iPhone|iPad|iPod/i.test(ua);
+        var btn = document.getElementById('store-btn');
+        var status = document.getElementById('status');
+        var help = document.getElementById('help');
+
+        if (isIOS) {
+          status.classList.add('hidden');
+          document.getElementById('ios-note').classList.remove('hidden');
+          return;
+        }
+
+        if (!isAndroid) {
+          window.location.replace(webUrl);
+          return;
+        }
+
+        // Android: the intent:// link opens the Play Store app directly, which works
+        // inside Instagram/Facebook in-app browsers where play.google.com links fail.
+        btn.href = intentUrl;
+        window.location.href = intentUrl;
+
+        setTimeout(function () {
+          if (document.visibilityState === 'visible') {
+            status.textContent = 'Tap the button above to open Google Play.';
+            help.classList.remove('hidden');
+          }
+        }, 1500);
+      })();
+    </script>
+  </body>
+</html>
