@@ -2,6 +2,7 @@
 title: Ludo
 tagline: Roll the dice and race all four tokens home.
 genre: Board Game
+coverImage: ./cover.png
 featured: false
 order: 13
 ---

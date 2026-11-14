@@ -2,6 +2,7 @@
 title: Flood It
 tagline: Flood the whole board with one color in as few moves as you can.
 genre: Puzzle
+coverImage: ./cover.png
 featured: false
 order: 14
 ---

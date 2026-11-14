@@ -2,6 +2,7 @@
 title: Color Block Puzzle
 tagline: Place colorful blocks, clear lines, and build combos.
 genre: Block Puzzle
+coverImage: ./cover.png
 featured: false
 order: 15
 ---
