@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GameCard from '../../components/ui/GameCard.astro';
 import Button from '../../components/ui/Button.astro';
+import PlayStoreIcon from '../../components/ui/PlayStoreIcon.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../../data/site';
 import omgLogo from '../../assets/images/OMGLOGO.webp';
@@ -33,6 +34,7 @@ const bentoClass = (i: number) => {
         {
           site.gameHubPlayStoreUrl ? (
             <Button href={site.gameHubPlayStoreUrl} variant="primary" external>
+              <PlayStoreIcon />
               Get GameHub on Play Store
             </Button>
           ) : (

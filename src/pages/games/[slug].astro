@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import DetailLayout from '../../layouts/DetailLayout.astro';
 import Button from '../../components/ui/Button.astro';
+import PlayStoreIcon from '../../components/ui/PlayStoreIcon.astro';
 import YouTubeFacade from '../../components/ui/YouTubeFacade.astro';
 import { site } from '../../data/site';
 import omgLogo from '../../assets/images/OMGLOGO.webp';
@@ -39,6 +40,7 @@ const relatedVideos = (await getCollection('videos')).filter(
     {
       !game.data.placeholder && (
         <Button href={site.gameHubPlayStoreUrl} variant="primary" external>
+          <PlayStoreIcon />
           Play in OMG GameHub
         </Button>
       )
