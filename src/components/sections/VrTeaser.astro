@@ -1,0 +1,32 @@
+---
+import { getEntry } from 'astro:content';
+import Button from '../ui/Button.astro';
+
+const simulator = await getEntry('projects', 'vr-driving-school');
+---
+
+<section id="vr" aria-labelledby="vr-title" class="scroll-mt-24 border-b border-line py-20 sm:py-24">
+  <div class="mx-auto max-w-7xl px-6">
+    <h2 id="vr-title" data-reveal class="font-display text-4xl font-bold sm:text-5xl">
+      VR Games &amp; Simulations
+    </h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <article data-reveal class="flex flex-col items-start rounded-sm border border-line bg-bg-raised p-6 sm:p-8">
+        <p class="font-display text-xs font-bold uppercase tracking-widest text-accent">VR Game</p>
+        <h3 class="font-display mt-3 text-2xl font-bold">Watcher on the Wall</h3>
+        <p class="mb-6 mt-3 text-ink-dim">
+          Play without an account and submit your score to the leaderboard using an optional username.
+        </p>
+        <Button href="/privacy/watcher-on-the-wall/" variant="ghost" class="mt-auto">Privacy Policy</Button>
+      </article>
+      {simulator && (
+        <article data-reveal class="flex flex-col items-start rounded-sm border border-line bg-bg-raised p-6 sm:p-8">
+          <p class="font-display text-xs font-bold uppercase tracking-widest text-accent">VR Simulation</p>
+          <h3 class="font-display mt-3 text-2xl font-bold">{simulator.data.title}</h3>
+          <p class="mb-6 mt-3 text-ink-dim">{simulator.data.tagline}</p>
+          <Button href={`/projects/${simulator.id}/`} variant="ghost" class="mt-auto">View Simulator</Button>
+        </article>
+      )}
+    </div>
+  </div>
+</section>
